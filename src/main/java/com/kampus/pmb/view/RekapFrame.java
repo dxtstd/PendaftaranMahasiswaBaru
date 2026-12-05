@@ -6,6 +6,8 @@ import com.kampus.pmb.model.Mahasiswa;
 import com.kampus.pmb.model.ProgramStudi;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.print.PageFormat;
+import java.awt.print.PrinterJob;
 import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -122,8 +124,14 @@ public class RekapFrame extends JFrame {
         String kaki = "Dicetak pada " + java.time.LocalDate.now()
                 .format(DateTimeFormatter.ofPattern("dd-MM-yyyy")) + " | Halaman {0}";
         try {
-            tblRekap.print(JTable.PrintMode.FIT_WIDTH,
-                    new MessageFormat(judul), new MessageFormat(kaki));
+            PrinterJob printerJob = PrinterJob.getPrinterJob();
+            PageFormat pageFormat = printerJob.defaultPage();
+            pageFormat.setOrientation(PageFormat.LANDSCAPE);
+            printerJob.setPrintable(tblRekap.getPrintable(JTable.PrintMode.FIT_WIDTH,
+                    new MessageFormat(judul), new MessageFormat(kaki)), pageFormat);
+            if (printerJob.printDialog()) {
+                printerJob.print();
+            }
         } catch (java.awt.print.PrinterException exception) {
             JOptionPane.showMessageDialog(this, "Gagal mencetak rekap: "
                     + exception.getMessage(), "Kesalahan cetak", JOptionPane.ERROR_MESSAGE);

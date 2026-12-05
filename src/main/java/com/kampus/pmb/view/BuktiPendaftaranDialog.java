@@ -57,7 +57,7 @@ public class BuktiPendaftaranDialog extends JDialog {
 
         return "<html><body style='font-family: sans-serif; margin: 24px;'>"
                 + "<div style='text-align:center; border-bottom:2px solid black; padding-bottom:12px;'>"
-                + "<h2>UNIVERSITAS CONTOH</h2>"
+                + "<h2>UNIVERSITAS NEGERI MANADO</h2>"
                 + "<b>Panitia Penerimaan Mahasiswa Baru</b><br>"
                 + "Jl. Pendidikan No. 1, Medan</div>"
                 + "<h3 style='text-align:center; margin-top:24px;'>"
